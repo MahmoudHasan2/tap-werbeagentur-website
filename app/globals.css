@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ---- Tokens: press sheet. Paper, ink, process magenta from the logo. ---- */
+:root {
+  --paper: #ffffff;
+  --ink: #10110d;
+  --ink-2: #2a2b26;
+  --ink-soft: #55564f;
+  --rule: #e3e3de;
+  --tint: #f5f5f2;
+  --magenta: #e6007e;
+  --magenta-deep: #b80065;
+  --cyan: #00a3e0;
+  --yellow: #ffe500;
+  --notch: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* shadcn tokens the library components read */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --muted: var(--tint);
+  --muted-foreground: var(--ink-soft);
+  --border: var(--rule);
+  --primary: var(--magenta);
+  --primary-foreground: #ffffff;
+  --accent: var(--ink);
+  --accent-foreground: #ffffff;
+  --ring: var(--magenta);
+  --chart-2: var(--magenta);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-chart-2: var(--chart-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-tint: var(--tint);
+  --color-magenta: var(--magenta);
+  --color-magenta-deep: var(--magenta-deep);
+  --color-cyan: var(--cyan);
+  --color-yellow: var(--yellow);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---- Base & browser surfaces ---- */
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--ink) var(--paper);
+  scrollbar-width: thin;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--magenta);
+}
+::selection {
+  background: var(--magenta);
+  color: #fff;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--ink); border: 3px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--magenta); }
+:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 3px;
+}
+img { user-select: none; }
+
+@layer components {
+/* ---- Type ---- */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-wrap: balance;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.display-wide {
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.label {
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.prose-tap p { margin-top: 1.1em; line-height: 1.7; max-width: 68ch; text-wrap: pretty; }
+.prose-tap p:first-child { margin-top: 0; }
+.prose-tap strong { font-weight: 700; color: var(--ink); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---- Notched corner, cut like the logo's letters ---- */
+.notch {
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
+.notch-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)));
+}
+
+/* ---- Buttons ---- */
+.btn {
+  --notch: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.6rem;
+  font-stretch: 115%;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.5s var(--ease-out), color 0.3s, transform 0.3s var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background-color: var(--magenta);
+  background-image: linear-gradient(var(--ink), var(--ink));
+  color: #fff;
+}
+.btn-primary:hover { background-size: 100% 100%; }
+.btn-ink {
+  background-color: var(--ink);
+  background-image: linear-gradient(var(--magenta), var(--magenta));
+  color: #fff;
+}
+.btn-ink:hover { background-size: 100% 100%; }
+.btn-line {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background-image: linear-gradient(var(--ink), var(--ink));
+  color: var(--ink);
+}
+.btn-line:hover { background-size: 100% 100%; color: #fff; }
+.btn-white {
+  background-color: #fff;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  color: var(--ink);
+}
+.btn-white:hover { background-size: 100% 100%; color: #fff; }
+
+/* ---- Inline links ---- */
+.ink-link {
+  text-decoration: underline;
+  text-decoration-color: var(--magenta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+.ink-link:hover { color: var(--magenta-deep); }
+
+/* ---- Registration: CMY plates that print into register ---- */
+.reg { position: relative; display: block; }
+.reg-plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: transform 1.1s var(--ease-out), opacity 1.4s var(--ease-out);
+}
+.reg-c { color: var(--cyan); }
+.reg-m { color: var(--magenta); }
+.reg-y { color: var(--yellow); }
+.reg-plate { opacity: 0; }
+.reg-ink { position: relative; transition: opacity 0.9s 0.35s var(--ease-out); }
+/* With JS: the plates start off register and converge into the ink. */
+.js .reg:not([data-in="true"]) .reg-plate { opacity: 0.95; }
+.js .reg:not([data-in="true"]) .reg-c { transform: translate(-0.09em, 0.05em); }
+.js .reg:not([data-in="true"]) .reg-m { transform: translate(0.08em, -0.04em); }
+.js .reg:not([data-in="true"]) .reg-y { transform: translate(0.03em, 0.09em); }
+.js .reg:not([data-in="true"]) .reg-ink { opacity: 0; }
+/* Text-only headings: plates drawn as pseudo-elements, so the text is in the DOM once. */
+.reg[data-text]::before,
+.reg[data-text]::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: transform 1.1s var(--ease-out), opacity 1.4s var(--ease-out);
+}
+.reg[data-text]::before { color: var(--cyan); }
+.reg[data-text]::after { color: var(--magenta); }
+.js .reg[data-text]:not([data-in="true"])::before { opacity: 0.95; transform: translate(-0.09em, 0.05em); }
+.js .reg[data-text]:not([data-in="true"])::after { opacity: 0.95; transform: translate(0.08em, -0.04em); }
+.reg-hover[data-text]:hover::before,
+.reg-hover[data-text]:hover::after { animation: misreg 0.6s var(--ease-out); }
+/* Logo on dark grounds: black lettering turns white, the magenta stays magenta. */
+.logo-on-dark { filter: invert(1) hue-rotate(180deg); }
+/* Hover a registered heading link: it slips off register, then snaps back. */
+.reg-hover:hover .reg-plate { animation: misreg 0.6s var(--ease-out); }
+@keyframes misreg {
+  0% { opacity: 0.95; transform: translate(0.06em, -0.04em); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+
+/* ---- Crop marks ---- */
+.crop { position: relative; }
+.crop > .cm {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+.crop > .cm::before,
+.crop > .cm::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+.crop > .cm::before { width: 100%; height: 1px; }
+.crop > .cm::after { width: 1px; height: 100%; }
+.cm-tl { top: -28px; left: -28px; }
+.cm-tl::before { bottom: 0; } .cm-tl::after { right: 0; }
+.cm-tr { top: -28px; right: -28px; }
+.cm-tr::before { bottom: 0; } .cm-tr::after { left: 0; }
+.cm-bl { bottom: -28px; left: -28px; }
+.cm-bl::before { top: 0; } .cm-bl::after { right: 0; }
+.cm-br { bottom: -28px; right: -28px; }
+.cm-br::before { top: 0; } .cm-br::after { left: 0; }
+.crop-light > .cm::before, .crop-light > .cm::after { background: rgba(255,255,255,.7); }
+
+/* ---- Reveal (content stays visible without JS) ---- */
+.js .reveal { opacity: 0; transform: translateY(18px); }
+.js .reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.js .reveal-img { clip-path: inset(0 100% 0 0); }
+.js .reveal-img[data-in="true"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.2s var(--ease-out);
+}
+
+/* ---- FAQ ---- */
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .faq-icon { transition: transform 0.4s var(--ease-out); }
+.faq details[open] .faq-icon { transform: rotate(45deg); }
+.faq details[open] summary { color: var(--magenta-deep); }
+
+/* ---- Marquee strip ---- */
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee { animation: slide 40s linear infinite; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reg-plate, .reg[data-text]::before, .reg[data-text]::after { transition: none; }
+  .reg-ink { opacity: 1; transition: none; }
+  .js .reveal, .js .reveal-img { opacity: 1; transform: none; clip-path: none; }
+  .marquee { animation: none; }
+  .btn { transition: none; }
+}
